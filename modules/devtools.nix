@@ -4,6 +4,7 @@ let
     self.packages.${pkgs.stdenv.hostPlatform.system}.yazi
     self.packages.${pkgs.stdenv.hostPlatform.system}.nvim
     self.packages.${pkgs.stdenv.hostPlatform.system}.tmux
+    self.packages.${pkgs.stdenv.hostPlatform.system}.git
 
     pkgs.tmuxp
     pkgs.zoxide
