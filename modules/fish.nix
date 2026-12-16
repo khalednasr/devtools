@@ -6,7 +6,6 @@ let
     pkgs:
     let
       runtimePkgs = [
-        pkgs.starship
         self.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
 

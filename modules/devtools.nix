@@ -25,6 +25,7 @@ let
     pkgs.gh
     pkgs.rsyncy
     pkgs.nmap
+    pkgs.starship
     inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.h5v
   ];
 in
