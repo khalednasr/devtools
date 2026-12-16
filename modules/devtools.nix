@@ -37,7 +37,7 @@ in
     {
       devShells.default = pkgs.mkShell { packages = packages_from pkgs; };
 
-      packages.devtools = pkgs.symlinkJoin {
+      packages.default = pkgs.symlinkJoin {
         name = "devtools";
         paths = packages_from pkgs;
       };
