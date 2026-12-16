@@ -7,7 +7,7 @@ let
     let
       runtimePkgs = [
         pkgs.starship
-        self.packages.${pkgs.stdenv.hostPlatform.system}.devtools
+        self.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
 
       fishConfig = pkgs.writeTextFile {
