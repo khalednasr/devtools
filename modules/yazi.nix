@@ -11,7 +11,6 @@ let
 
       plugins = with pkgs.yaziPlugins; {
         inherit
-          recycle-bin
           mount
           restore
           compress
@@ -35,7 +34,6 @@ let
       initLua = pkgs.writeTextFile {
         name = "yazi-init.lua";
         text = ''
-          require("recycle-bin"):setup()
           require("sshfs"):setup()
         '';
       };
