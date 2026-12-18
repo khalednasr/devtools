@@ -66,6 +66,7 @@ let
 
       configAfter = ''
         set-option -g renumber-windows on
+        set-option -g focus-follows-mouse on
 
         bind -n M-l select-pane -R
         bind -n M-h select-pane -L
