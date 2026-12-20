@@ -108,6 +108,11 @@ let
               }
             ) { };
           };
+
+          # Typescript
+          ts_ls = {
+            enable = true;
+          };
         };
       };
 
