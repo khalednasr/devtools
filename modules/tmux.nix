@@ -50,10 +50,6 @@ let
     inputs.nix-wrapper-modules.wrappers.tmux.wrap {
       inherit pkgs;
 
-      plugins = with pkgs.tmuxPlugins; [
-        gruvbox
-      ];
-
       sourceSensible = true;
       clock24 = true;
       mouse = true;
@@ -65,6 +61,7 @@ let
       # shell = "${fish}/bin/fish";
 
       configAfter = ''
+        set -g status-style fg=default,bg=default
         set-option -g renumber-windows on
         set-option -g focus-follows-mouse on
 

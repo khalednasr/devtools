@@ -31,6 +31,27 @@ let
         };
       };
 
+      flavors = {
+        gruvbox-material = pkgs.fetchFromGitHub {
+          owner = "matt-dong-123";
+          repo = "gruvbox-material.yazi";
+          rev = "e0fd2d800aeb6adb680496b1a5ef125b901b7413";
+          hash = "sha256-mfIdFIe++jRDbTQBcLlpAq91JzmgL2SvqPxkYuCnKdQ=";
+        };
+        gruvbox-light = pkgs.fetchFromGitHub {
+          owner = "Sh00Fly";
+          repo = "gruvbox-light.yazi";
+          rev = "607dad36fa847be74d1e9efd8f35eb4328e45672";
+          hash = "sha256-2Lp6vZ8XfQv13vPuw4+HPP8vORg8ewCtZ5VOOsXVq8E=";
+        };
+        gruvbox-dark = pkgs.fetchFromGitHub {
+          owner = "bennyyip";
+          repo = "gruvbox-dark.yazi";
+          rev = "71b03f6a382188a37e76d9e0b94332ee7146ea9c";
+          hash = "sha256-ctGclLIOVQIXSM+8RJL43hEx1C7ecxAgjPs7BzZHo4A=";
+        };
+      };
+
       initLua = pkgs.writeTextFile {
         name = "yazi-init.lua";
         text = ''
@@ -39,6 +60,10 @@ let
       };
 
       settings = {
+        theme.flavor = {
+          light = "gruvbox-light";
+          dark = "gruvbox-dark";
+        };
         yazi = {
           mgr.ratio = [
             0
