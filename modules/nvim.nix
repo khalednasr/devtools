@@ -5,6 +5,8 @@ let
   customPackage =
     pkgs:
     inputs.nixvim.legacyPackages."${pkgs.stdenv.hostPlatform.system}".makeNixvim {
+      nixpkgs.source = inputs.nixpkgs;
+
       extraPackages = with pkgs; [
         ripgrep
         fzf
@@ -538,10 +540,7 @@ let
     };
 in
 {
-  flake-file.inputs = {
-    nixvim.url = "github:nix-community/nixvim";
-    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
-  };
+  flake-file.inputs.nixvim.url = "github:nix-community/nixvim";
 
   perSystem =
     { pkgs, ... }:

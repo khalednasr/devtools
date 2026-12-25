@@ -12,7 +12,6 @@ let
       plugins = with pkgs.yaziPlugins; {
         inherit
           mount
-          restore
           compress
           ;
 
