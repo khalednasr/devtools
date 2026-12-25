@@ -57,7 +57,7 @@ let
       paneBaseIndex = 1;
       vimVisualKeys = true;
       modeKeys = "vi";
-      prefix = "C-Space";
+      prefix = "M-x";
       # shell = "${fish}/bin/fish";
 
       configAfter = ''
@@ -97,9 +97,9 @@ let
 
         bind -n M-v copy-mode
 
-        bind s run-shell 'sh ${saveSession}'
-        bind e run-shell 'sh ${editSession}'
-        bind r command-prompt -I "#S" { rename-session "%%" }
+        bind -n M-S run-shell 'sh ${saveSession}'
+        bind -n M-E run-shell 'sh ${editSession}'
+        bind -n M-R command-prompt -I "#S" { rename-session "%%" }
 
         set-hook -g client-detached "run-shell 'sh ${killUnnamedSessions}'"
       '';
