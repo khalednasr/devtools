@@ -1,4 +1,4 @@
-{ self, inputs, ... }:
+{ self, ... }:
 let
   packages_from = pkgs: [
     self.packages.${pkgs.stdenv.hostPlatform.system}.yazi
@@ -26,7 +26,7 @@ let
     pkgs.rsyncy
     pkgs.nmap
     pkgs.starship
-    inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.h5v
+    pkgs.h5v
   ];
 in
 {
