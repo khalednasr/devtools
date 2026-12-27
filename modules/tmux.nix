@@ -1,4 +1,4 @@
-{ self, inputs, ... }:
+{inputs, ... }:
 let
   name = "tmux";
 
@@ -44,8 +44,6 @@ let
           fi
         '';
       };
-
-      # fish = self.packages.${pkgs.stdenv.hostPlatform.system}.fish;
     in
     inputs.nix-wrapper-modules.wrappers.tmux.wrap {
       inherit pkgs;
@@ -58,10 +56,10 @@ let
       vimVisualKeys = true;
       modeKeys = "vi";
       prefix = "M-x";
-      # shell = "${fish}/bin/fish";
 
       configAfter = ''
         set -g status-style fg=default,bg=default
+
         set-option -g renumber-windows on
         set-option -g focus-follows-mouse on
 

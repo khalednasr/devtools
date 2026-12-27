@@ -32,6 +32,8 @@ let
         scrolloff = 8;
         sidescrolloff = 8;
         swapfile = false;
+        foldlevel = 99;
+        foldlevelstart = 99;
       };
 
       # Colorscheme
@@ -45,14 +47,13 @@ let
       };
 
       # Simple plugins with minimal configuration
-      plugins.noice.enable = true;
       plugins.web-devicons.enable = true;
       plugins.lualine.enable = true;
       plugins.bufferline.enable = true;
-      plugins.visual-multi.enable = true;
       plugins.sleuth.enable = true;
       plugins.tmux-navigator.enable = true;
       plugins.which-key.enable = true;
+      plugins.noice.enable = true;
 
       # LSP configuration
       plugins.lsp = {
@@ -67,12 +68,6 @@ let
           # Python
           ruff.enable = true;
           ty.enable = true;
-          # basedpyright = {
-          #   enable = true;
-          #   settings = {
-          #     basedpyright.analysis.typeCheckingMode = "off"; # sorry
-          #   };
-          # };
 
           # Rust
           rust_analyzer = {
@@ -118,6 +113,40 @@ let
         };
       };
 
+      plugins.treesitter = {
+        enable = true;
+        indent.enable = true;
+        folding.enable = true;
+        highlight.enable = true;
+
+        settings = {
+          ensure_installed = [
+            "nix"
+            "lua"
+            "vim"
+            "vimdoc"
+            "bash"
+            "c"
+            "cpp"
+            "python"
+            "rust"
+            "javascript"
+            "typescript"
+            "tsx"
+            "html"
+            "css"
+            "json"
+            "yaml"
+            "toml"
+            "markdown"
+            "markdown_inline"
+            "verilog"
+            "vhdl"
+            "scala"
+          ];
+        };
+      };
+
       # Yazi
       plugins.yazi.enable = true;
       dependencies.yazi.package = self.packages."${pkgs.stdenv.hostPlatform.system}".yazi;
@@ -130,7 +159,6 @@ let
         settings = {
           picker.enable = true;
           bufdelete.enable = true;
-          indent.enable = true;
           scroll.enable = true;
           words.enable = true;
         };
@@ -140,8 +168,11 @@ let
       plugins.mini = {
         enable = true;
         modules = {
+          basics = { };
+          icons = { };
           ai = { };
           surround = { };
+          indentscope = { };
           move = {
             options.reindent_linewise = true;
             mappings = {
@@ -258,12 +289,62 @@ let
       # Custom keymaps
       globals.mapleader = " ";
       keymaps = [
-        # Search
+        # Multicursor
         {
-          key = "ö";
-          action = "/";
+          key = "^";
+          action = "Q";
+          mode = [
+            "n"
+            "v"
+          ];
+          options.desc = "Mutlicursor add/remove";
+        }
+        {
+          key = "<leader>mf";
+          action = "q=";
           mode = "n";
-          options.desc = "search";
+          options.desc = "Mutlicursor follow mode";
+        }
+        {
+          key = "<leader>mc";
+          action.__raw = ''
+            function()
+              local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+              vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+            end
+          '';
+          mode = "n";
+          options.desc = "Multicursor Clear";
+        }
+
+        # Navigation
+        {
+          key = "<";
+          action = "^";
+          mode = [
+            "n"
+            "v"
+          ];
+          options.desc = "Start of line (non-whitespace)";
+        }
+        {
+          key = ">";
+          action = "$";
+          mode = [
+            "n"
+            "v"
+          ];
+          options.desc = "End of line";
+        }
+
+        # Redo
+        {
+          key = "U";
+          action = "<C-r>";
+          mode = [
+            "n"
+          ];
+          options.desc = "Redo";
         }
 
         # Buffers
@@ -302,7 +383,7 @@ let
 
         # Flash navigation
         {
-          key = "ä";
+          key = "+";
           action.__raw = "function() require(\"flash\").jump() end";
           mode = [
             "n"
@@ -310,16 +391,6 @@ let
             "o"
           ];
           options.desc = "Flash jump";
-        }
-        {
-          key = "Ä";
-          action.__raw = "function() require(\"flash\").treesitter() end";
-          mode = [
-            "n"
-            "x"
-            "o"
-          ];
-          options.desc = "Flash treesitter";
         }
 
         # Add empty lines in normal mode
@@ -372,6 +443,12 @@ let
             "v"
           ];
           options.desc = "Paste from clipboard (before)";
+        }
+        {
+          key = "<leader>a";
+          action = "ggVG";
+          mode = "n";
+          options.desc = "Select all";
         }
 
         # File explorer and picker
@@ -537,6 +614,17 @@ let
         }
       ];
 
+      # Disable mini.completions in snacks picker
+      extraConfigLua = ''
+        vim.api.nvim_create_autocmd("FileType", {
+          pattern = "snacks_picker_input",
+          desc = "Disable mini.completion for snacks picker",
+          group = vim.api.nvim_create_augroup("user_mini", { clear = true }),
+          callback = function()
+            vim.b.minicompletion_disable = true
+          end,
+        })
+      '';
     };
 in
 {
