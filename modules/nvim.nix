@@ -161,6 +161,20 @@ let
         };
       };
 
+      # Debugger
+      plugins.dap.enable = true;
+      plugins.dap-ui.enable = true;
+      plugins.dap-virtual-text.enable = true;
+      plugins.dap-python = {
+        enable = true;
+        adapterPythonPath = "python";
+        # adapterPythonPath = "${
+        #   pkgs.python3.withPackages (ps: [
+        #     ps.debugpy
+        #   ])
+        # }/bin/python";
+      };
+
       # Yazi
       plugins.yazi.enable = true;
       dependencies.yazi.package = self.packages."${pkgs.stdenv.hostPlatform.system}".yazi;
@@ -380,6 +394,38 @@ let
           options.desc = "Redo";
         }
 
+        # Debugger
+        {
+          key = "<leader>dc";
+          action = "<cmd>lua require('dap').continue()<CR>";
+          options.desc = "Debug: Start/Continue";
+        }
+        {
+          key = "<leader>ds";
+          action = "<cmd>lua require('dap').step_over()<CR>";
+          options.desc = "Debug: Step Over";
+        }
+        {
+          key = "<leader>di";
+          action = "<cmd>lua require('dap').step_into()<CR>";
+          options.desc = "Debug: Step Into";
+        }
+        {
+          key = "<leader>do";
+          action = "<cmd>lua require('dap').step_out()<CR>";
+          options.desc = "Debug: Step Out";
+        }
+        {
+          key = "<leader>db";
+          action = "<cmd>lua require('dap').toggle_breakpoint()<CR>";
+          options.desc = "Debug: Toggle Breakpoint";
+        }
+        {
+          key = "<leader>du";
+          action = "<cmd>lua require('dapui').toggle()<CR>";
+          options.desc = "Debug: Toggle UI";
+        }
+
         # Buffers
         {
           key = "H";
@@ -511,6 +557,12 @@ let
         }
 
         # Search
+        {
+          key = "-";
+          action = "<cmd>nohlsearch<cr>";
+          mode = [ "n" ];
+          options.desc = "Clear search highlights";
+        }
         {
           key = "<leader>sf";
           action.__raw = "function() Snacks.picker.lines() end";
