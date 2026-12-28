@@ -27,13 +27,17 @@ let
         autoindent = true;
         ignorecase = true;
         smartcase = true;
-        hlsearch = false;
+        hlsearch = true;
         incsearch = true;
         scrolloff = 8;
         sidescrolloff = 8;
         swapfile = false;
         foldlevel = 99;
         foldlevelstart = 99;
+        autocomplete = false;
+        # pummaxwidth = 35;
+        # pumheight = 12;
+        laststatus = 0;
       };
 
       # Colorscheme
@@ -48,12 +52,12 @@ let
 
       # Simple plugins with minimal configuration
       plugins.web-devicons.enable = true;
-      plugins.lualine.enable = true;
+      # plugins.lualine.enable = true;
       plugins.bufferline.enable = true;
       plugins.sleuth.enable = true;
       plugins.tmux-navigator.enable = true;
       plugins.which-key.enable = true;
-      plugins.noice.enable = true;
+      # plugins.noice.enable = true;
 
       # LSP configuration
       plugins.lsp = {
@@ -159,7 +163,6 @@ let
         settings = {
           picker.enable = true;
           bufdelete.enable = true;
-          scroll.enable = true;
           words.enable = true;
         };
       };
@@ -169,7 +172,6 @@ let
         enable = true;
         modules = {
           basics = { };
-          icons = { };
           ai = { };
           surround = { };
           indentscope = { };
@@ -196,6 +198,7 @@ let
           signature.enabled = true;
           completion.documentation.auto_show = true;
           completion.list.selection.preselect = false;
+          completion.list.selection.auto_insert = false;
           keymap = {
             preset = "default";
             "<CR>" = [
@@ -300,13 +303,13 @@ let
           options.desc = "Mutlicursor add/remove";
         }
         {
-          key = "<leader>mf";
+          key = "(";
           action = "q=";
           mode = "n";
           options.desc = "Mutlicursor follow mode";
         }
         {
-          key = "<leader>mc";
+          key = ")";
           action.__raw = ''
             function()
               local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
@@ -315,6 +318,26 @@ let
           '';
           mode = "n";
           options.desc = "Multicursor Clear";
+        }
+        {
+          key = ",";
+          action.__raw = ''
+            function()
+              vim.cmd("normal! \27")
+
+              local term = vim.fn.input("Search term: ")
+              if term == "" then
+                  return
+              end
+
+              vim.fn.setreg("/", "\\V" .. vim.fn.escape(term, "\\"))
+              vim.cmd("normal! gv")
+              vim.cmd("normal! zqgn")
+              vim.cmd("normal! q=")
+            end
+          '';
+          mode = "v";
+          options.desc = "Multicursor search and add";
         }
 
         # Navigation
@@ -613,18 +636,6 @@ let
           options.desc = "Nothing";
         }
       ];
-
-      # Disable mini.completions in snacks picker
-      extraConfigLua = ''
-        vim.api.nvim_create_autocmd("FileType", {
-          pattern = "snacks_picker_input",
-          desc = "Disable mini.completion for snacks picker",
-          group = vim.api.nvim_create_augroup("user_mini", { clear = true }),
-          callback = function()
-            vim.b.minicompletion_disable = true
-          end,
-        })
-      '';
     };
 in
 {

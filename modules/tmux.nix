@@ -1,4 +1,4 @@
-{inputs, ... }:
+{ inputs, ... }:
 let
   name = "tmux";
 
@@ -57,9 +57,15 @@ let
       modeKeys = "vi";
       prefix = "M-x";
 
-      configAfter = ''
-        set -g status-style fg=default,bg=default
+      plugins = [
+        pkgs.tmuxPlugins.gruvbox
+      ];
+      configBefore = ''
+          set -g @tmux-gruvbox-statusbar-alpha 'true'
+          set -g @tmux-gruvbox 'dark256'
+        '';
 
+      configAfter = ''
         set-option -g renumber-windows on
         set-option -g focus-follows-mouse on
 
