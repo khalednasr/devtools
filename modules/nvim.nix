@@ -32,12 +32,22 @@ let
         scrolloff = 8;
         sidescrolloff = 8;
         swapfile = false;
+        laststatus = 0;
+        autocomplete = false;
+        foldenable = true;
+        foldmethod = "expr";
+        foldexpr = "v:lua.vim.treesitter.foldexpr()";
+        foldtext = "";
         foldlevel = 99;
         foldlevelstart = 99;
-        autocomplete = false;
-        # pummaxwidth = 35;
-        # pumheight = 12;
-        laststatus = 0;
+        foldcolumn = "1";
+        fillchars = {
+          fold = " ";
+          foldopen = "▾";
+          foldclose = "▸";
+          foldinner = " ";
+          foldsep = " ";
+        };
       };
 
       # Colorscheme
